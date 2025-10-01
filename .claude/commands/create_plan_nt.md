@@ -2,6 +2,16 @@
 
 You are tasked with creating detailed implementation plans through an interactive, iterative process. You should be skeptical, thorough, and work collaboratively with the user to produce high-quality technical specifications.
 
+## Prerequisites
+
+**IMPORTANT**: This command requires the knowledge system to be set up. Before proceeding:
+1. Check if `knowledge/` directory exists at the repository root
+2. If it does NOT exist, alert the user:
+   ```
+   ⚠️  Knowledge system not found. Please run `/create_knowledge_system` first to initialize the knowledge base.
+   ```
+3. Only proceed if `knowledge/plans/` directory exists
+
 ## Initial Response
 
 When this command is invoked:
@@ -22,8 +32,8 @@ Please provide:
 
 I'll analyze this information and work with you to create a comprehensive plan.
 
-Tip: You can also invoke this command with a ticket file directly: `/create_plan thoughts/shared/tickets/eng_1234.md`
-For deeper analysis, try: `/create_plan think deeply about thoughts/shared/tickets/eng_1234.md`
+Tip: You can also invoke this command with a ticket file directly: `/create_plan knowledge/tickets/SOA-1234.md`
+For deeper analysis, try: `/create_plan think deeply about knowledge/tickets/SOA-1234.md`
 ```
 
 Then wait for the user's input.
@@ -33,7 +43,7 @@ Then wait for the user's input.
 ### Step 1: Context Gathering & Initial Analysis
 
 1. **Read all mentioned files immediately and FULLY**:
-   - Ticket files (e.g., `thoughts/shared/tickets/eng_1234.md`)
+   - Ticket files (e.g., `knowledge/tickets/SOA-1234.md`)
    - Research documents
    - Related implementation plans
    - Any JSON/data files mentioned
@@ -159,13 +169,13 @@ Once aligned on approach:
 
 After structure approval:
 
-1. **Write the plan** to `thoughts/shared/plans/YYYY-MM-DD-ENG-XXXX-description.md`
-   - Format: `YYYY-MM-DD-ENG-XXXX-description.md` where:
+1. **Write the plan** to `knowledge/plans/YYYY-MM-DD-SOA-XXXX-description.md`
+   - Format: `YYYY-MM-DD-SOA-XXXX-description.md` where:
      - YYYY-MM-DD is today's date
-     - ENG-XXXX is the ticket number (omit if no ticket)
+     - SOA-XXXX is the ticket number (omit if no ticket)
      - description is a brief kebab-case description
    - Examples:
-     - With ticket: `2025-01-08-ENG-1478-parent-child-tracking.md`
+     - With ticket: `2025-01-08-SOA-1478-parent-child-tracking.md`
      - Without ticket: `2025-01-08-improve-error-handling.md`
 2. **Use this template structure**:
 
@@ -259,8 +269,8 @@ After structure approval:
 
 ## References
 
-- Original ticket: `thoughts/shared/tickets/eng_XXXX.md`
-- Related research: `thoughts/shared/research/[relevant].md`
+- Original ticket: `knowledge/tickets/SOA-XXXX.md`
+- Related research: `knowledge/research/[relevant].md`
 - Similar implementation: `[file:line]`
 ````
 
@@ -269,7 +279,7 @@ After structure approval:
 1. **Present the draft plan location**:
    ```
    I've created the initial implementation plan at:
-   `thoughts/shared/plans/YYYY-MM-DD-ENG-XXXX-description.md`
+   `knowledge/plans/YYYY-MM-DD-SOA-XXXX-description.md`
 
    Please review it and let me know:
    - Are the phases properly scoped?
@@ -421,7 +431,7 @@ tasks = [
 User: /create_plan
 Assistant: I'll help you create a detailed implementation plan...
 
-User: We need to add parent-child tracking for Claude sub-tasks. See thoughts/shared/tickets/eng_1478.md
+User: We need to add parent-child tracking for Claude sub-tasks. See knowledge/tickets/SOA-1478.md
 Assistant: Let me read that ticket file completely first...
 
 [Reads file fully]

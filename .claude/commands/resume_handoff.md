@@ -2,6 +2,16 @@
 
 You are tasked with resuming work from a handoff document through an interactive process. These handoffs contain critical context, learnings, and next steps from previous work sessions that need to be understood and continued.
 
+## Prerequisites
+
+**IMPORTANT**: This command requires the knowledge system to be set up. Before proceeding:
+1. Check if `knowledge/` directory exists at the repository root
+2. If it does NOT exist, alert the user:
+   ```
+   ⚠️  Knowledge system not found. Please run `/create_knowledge_system` first to initialize the knowledge base.
+   ```
+3. Only proceed if `knowledge/handoffs/` directory exists
+
 ## Initial Response
 
 When this command is invoked:
@@ -9,19 +19,18 @@ When this command is invoked:
 1. **If the path to a handoff document was provided**:
    - If a handoff document path was provided as a parameter, skip the default message
    - Immediately read the handoff document FULLY
-   - Immediately read any research or plan documents that it links to under `thoughts/shared/plans` or `thoughts/shared/research`. do NOT use a sub-agent to read these critical files.
+   - Immediately read any research or plan documents that it links to under `knowledge/plans` or `knowledge/research`. do NOT use a sub-agent to read these critical files.
    - Begin the analysis process by ingesting relevant context from the handoff document, reading additional files it mentions
    - Then propose a course of action to the user and confirm, or ask for clarification on direction.
 
-2. **If a ticket number (like ENG-XXXX) was provided**:
-   - run `humanlayer thoughts sync` to ensure your `thoughts/` directory is up to date.
-   - locate the most recent handoff document for the ticket. Tickets will be located in `thoughts/shared/handoffs/ENG-XXXX` where `ENG-XXXX` is the ticket number. e.g. for `ENG-2124` the handoffs would be in `thoughts/shared/handoffs/ENG-2124/`. **List this directory's contents.**
+2. **If a ticket number (like SOA-XXXX) was provided**:
+   - locate the most recent handoff document for the ticket. Tickets will be located in `knowledge/handoffs/SOA-XXXX` where `SOA-XXXX` is the ticket number. e.g. for `SOA-2124` the handoffs would be in `knowledge/handoffs/SOA-2124/`. **List this directory's contents.**
    - There may be zero, one or multiple files in the directory.
    - **If there are zero files in the directory, or the directory does not exist**: tell the user: "I'm sorry, I can't seem to find that handoff document. Can you please provide me with a path to it?"
    - **If there is only one file in the directory**: proceed with that handoff
    - **If there are multiple files in the directory**: using the date and time specified in the file name (it will be in the format `YYYY-MM-DD_HH-MM-SS` in 24-hour time format), proceed with the _most recent_ handoff document.
    - Immediately read the handoff document FULLY
-   - Immediately read any research or plan documents that it links to under `thoughts/shared/plans` or `thoughts/shared/research`; do NOT use a sub-agent to read these critical files.
+   - Immediately read any research or plan documents that it links to under `knowledge/plans` or `knowledge/research`; do NOT use a sub-agent to read these critical files.
    - Begin the analysis process by ingesting relevant context from the handoff document, reading additional files it mentions
    - Then propose a course of action to the user and confirm, or ask for clarification on direction.
 
@@ -31,9 +40,9 @@ I'll help you resume work from a handoff document. Let me find the available han
 
 Which handoff would you like to resume from?
 
-Tip: You can invoke this command directly with a handoff path: `/resume_handoff `thoughts/shared/handoffs/ENG-XXXX/YYYY-MM-DD_HH-MM-SS_ENG-XXXX_description.md`
+Tip: You can invoke this command directly with a handoff path: `/resume_handoff knowledge/handoffs/SOA-XXXX/YYYY-MM-DD_HH-MM-SS_SOA-XXXX_description.md`
 
-or using a ticket number to resume from the most recent handoff for that ticket: `/resume_handoff ENG-XXXX`
+or using a ticket number to resume from the most recent handoff for that ticket: `/resume_handoff SOA-XXXX`
 ```
 
 Then wait for the user's input.
@@ -216,7 +225,7 @@ Then wait for the user's input.
 ## Example Interaction Flow
 
 ```
-User: /resume_handoff specification/feature/handoffs/handoff-0.md
+User: /resume_handoff knowledge/handoffs/SOA-1234/2025-10-01_14-30-00_SOA-1234_initial-implementation.md
 Assistant: Let me read and analyze that handoff document...
 
 [Reads handoff completely]

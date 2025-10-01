@@ -1,6 +1,16 @@
 # Implement Plan
 
-You are tasked with implementing an approved technical plan from `thoughts/shared/plans/`. These plans contain phases with specific changes and success criteria.
+You are tasked with implementing an approved technical plan from `knowledge/plans/`. These plans contain phases with specific changes and success criteria.
+
+## Prerequisites
+
+**IMPORTANT**: This command requires the knowledge system to be set up. Before proceeding:
+1. Check if `knowledge/` directory exists at the repository root
+2. If it does NOT exist, alert the user:
+   ```
+   ⚠️  Knowledge system not found. Please run `/create_knowledge_system` first to initialize the knowledge base.
+   ```
+3. Only proceed if `knowledge/plans/` directory exists
 
 ## Getting Started
 

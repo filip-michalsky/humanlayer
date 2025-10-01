@@ -46,7 +46,7 @@ Then wait for the user's input.
 
    - Use the **codebase-locator** agent to find all files related to the ticket/task
    - Use the **codebase-analyzer** agent to understand how the current implementation works
-   - If relevant, use the **thoughts-locator** agent to find any existing thoughts documents about this feature
+   - If relevant, use the **knowledge-locator** agent to find any existing knowledge documents about this feature
    - If a Linear ticket is mentioned, use the **linear-ticket-reader** agent to get full details
 
    These agents will:
@@ -105,8 +105,8 @@ After getting initial clarifications:
    - **codebase-pattern-finder** - To find similar features we can model after
 
    **For historical context:**
-   - **thoughts-locator** - To find any research, plans, or decisions about this area
-   - **thoughts-analyzer** - To extract key insights from the most relevant documents
+   - **knowledge-locator** - To find any research, plans, or decisions about this area
+   - **knowledge-analyzer** - To extract key insights from the most relevant documents
 
    **For related tickets:**
    - **linear-searcher** - To find similar issues or past implementations
@@ -164,13 +164,13 @@ Once aligned on approach:
 
 After structure approval:
 
-1. **Write the plan** to `thoughts/shared/plans/YYYY-MM-DD-ENG-XXXX-description.md`
-   - Format: `YYYY-MM-DD-ENG-XXXX-description.md` where:
+1. **Write the plan** to `knowledge/plans/YYYY-MM-DD-SOA-XXXX-description.md`
+   - Format: `YYYY-MM-DD-SOA-XXXX-description.md` where:
      - YYYY-MM-DD is today's date
-     - ENG-XXXX is the ticket number (omit if no ticket)
+     - SOA-XXXX is the ticket number (omit if no ticket)
      - description is a brief kebab-case description
    - Examples:
-     - With ticket: `2025-01-08-ENG-1478-parent-child-tracking.md`
+     - With ticket: `2025-01-08-SOA-1478-parent-child-tracking.md`
      - Without ticket: `2025-01-08-improve-error-handling.md`
 2. **Use this template structure**:
 
@@ -264,8 +264,8 @@ After structure approval:
 
 ## References
 
-- Original ticket: `thoughts/allison/tickets/eng_XXXX.md`
-- Related research: `thoughts/shared/research/[relevant].md`
+- Original ticket: `knowledge/tickets/SOA-XXXX.md`
+- Related research: `knowledge/research/[relevant].md`
 - Similar implementation: `[file:line]`
 ````
 
@@ -278,7 +278,7 @@ After structure approval:
 2. **Present the draft plan location**:
    ```
    I've created the initial implementation plan at:
-   `thoughts/shared/plans/YYYY-MM-DD-ENG-XXXX-description.md`
+   `knowledge/plans/YYYY-MM-DD-SOA-XXXX-description.md`
 
    Please review it and let me know:
    - Are the phases properly scoped?

@@ -2,6 +2,16 @@
 
 You are tasked with conducting comprehensive research across the codebase to answer user questions by spawning parallel sub-agents and synthesizing their findings.
 
+## Prerequisites
+
+**IMPORTANT**: This command requires the knowledge system to be set up. Before proceeding:
+1. Check if `knowledge/` directory exists at the repository root
+2. If it does NOT exist, alert the user:
+   ```
+   ⚠️  Knowledge system not found. Please run `/create_knowledge_system` first to initialize the knowledge base.
+   ```
+3. Only proceed if `knowledge/research/` directory exists
+
 ## CRITICAL: YOUR ONLY JOB IS TO DOCUMENT AND EXPLAIN THE CODEBASE AS IT EXISTS TODAY
 - DO NOT suggest improvements or changes unless the user explicitly asks for them
 - DO NOT perform root cause analysis unless the user explicitly asks for them
@@ -47,8 +57,8 @@ Then wait for the user's research query.
    **IMPORTANT**: All agents are documentarians, not critics. They will describe what exists without suggesting improvements or identifying issues.
 
    **For thoughts directory:**
-   - Use the **thoughts-locator** agent to discover what documents exist about the topic
-   - Use the **thoughts-analyzer** agent to extract key insights from specific documents (only the most relevant ones)
+   - Use the **knowledge-locator** agent to discover what documents exist about the topic
+   - Use the **knowledge-analyzer** agent to extract key insights from specific documents (only the most relevant ones)
 
    **For web research (only if user explicitly asks):**
    - Use the **web-search-researcher** agent for external documentation and resources
@@ -73,19 +83,19 @@ Then wait for the user's research query.
    - Use thoughts/ findings as supplementary historical context
    - Connect findings across different components
    - Include specific file paths and line numbers for reference
-   - Verify all thoughts/ paths are correct (e.g., thoughts/allison/ not thoughts/shared/ for personal files)
+   - Ensure all knowledge/ paths reference the correct directories
    - Highlight patterns, connections, and architectural decisions
    - Answer the user's specific questions with concrete evidence
 
 5. **Gather metadata for the research document:**
    - Run the `hack/spec_metadata.sh` script to generate all relevant metadata
-   - Filename: `thoughts/shared/research/YYYY-MM-DD-ENG-XXXX-description.md`
-     - Format: `YYYY-MM-DD-ENG-XXXX-description.md` where:
+   - Filename: `knowledge/research/YYYY-MM-DD-SOA-XXXX-description.md`
+     - Format: `YYYY-MM-DD-SOA-XXXX-description.md` where:
        - YYYY-MM-DD is today's date
-       - ENG-XXXX is the ticket number (omit if no ticket)
+       - SOA-XXXX is the ticket number (omit if no ticket)
        - description is a brief kebab-case description of the research topic
      - Examples:
-       - With ticket: `2025-01-08-ENG-1478-parent-child-tracking.md`
+       - With ticket: `2025-01-08-SOA-1478-parent-child-tracking.md`
        - Without ticket: `2025-01-08-authentication-flow.md`
 
 6. **Generate research document:**
@@ -136,14 +146,13 @@ Then wait for the user's research query.
      ## Architecture Documentation
      [Current patterns, conventions, and design implementations found in the codebase]
 
-     ## Historical Context (from thoughts/)
-     [Relevant insights from thoughts/ directory with references]
-     - `thoughts/shared/something.md` - Historical decision about X
-     - `thoughts/local/notes.md` - Past exploration of Y
-     Note: Paths exclude "searchable/" even if found there
+    ## Historical Context (from knowledge/)
+    [Relevant insights from knowledge/ directory with references]
+    - `knowledge/decisions/0001-something.md` - Historical decision about X
+    - `knowledge/research/2024-01-15-exploration.md` - Past exploration of Y
 
-     ## Related Research
-     [Links to other research documents in thoughts/shared/research/]
+    ## Related Research
+    [Links to other research documents in knowledge/research/]
 
      ## Open Questions
      [Any areas that need further investigation]
@@ -194,11 +203,8 @@ Then wait for the user's research query.
   - NEVER write the research document with placeholder values
 - **Path handling**: The thoughts/searchable/ directory contains hard links for searching
   - Always document paths by removing ONLY "searchable/" - preserve all other subdirectories
-  - Examples of correct transformations:
-    - `thoughts/searchable/allison/old_stuff/notes.md` → `thoughts/allison/old_stuff/notes.md`
-    - `thoughts/searchable/shared/prs/123.md` → `thoughts/shared/prs/123.md`
-    - `thoughts/searchable/global/shared/templates.md` → `thoughts/global/shared/templates.md`
-  - NEVER change allison/ to shared/ or vice versa - preserve the exact directory structure
+  - Always use paths relative to repository root for knowledge/ documents
+  - Reference documents by their canonical path in knowledge/ subdirectories
   - This ensures paths are correct for editing and navigation
 - **Frontmatter consistency**:
   - Always include frontmatter at the beginning of research documents

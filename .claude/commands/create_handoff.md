@@ -2,20 +2,59 @@
 
 You are tasked with writing a handoff document to hand off your work to another agent in a new session. You will create a handoff document that is thorough, but also **concise**. The goal is to compact and summarize your context without losing any of the key details of what you're working on.
 
+## Prerequisites
+
+**IMPORTANT**: This command requires the knowledge system to be set up. Before proceeding:
+1. Check if `knowledge/` directory exists at the repository root
+2. If it does NOT exist, alert the user:
+   ```
+   ⚠️  Knowledge system not found. Please run `/create_knowledge_system` first to initialize the knowledge base.
+   ```
+3. Only proceed if `knowledge/handoffs/` directory exists
 
 ## Process
 ### 1. Filepath & Metadata
-Use the following information to understand how to create your document:
-    - create your file under `thoughts/shared/handoffs/ENG-XXXX/YYYY-MM-DD_HH-MM-SS_ENG-ZZZZ_description.md`, where:
-        - YYYY-MM-DD is today's date
-        - HH-MM-SS is the hours, minutes and seconds based on the current time, in 24-hour format (i.e. use `13:00` for `1:00 pm`)
-        - ENG-XXXX is the ticket number (replace with `general` if no ticket)
-        - ENG-ZZZZ is the ticket number (omit if no ticket)
-        - description is a brief kebab-case description
-    - Run the `scripts/spec_metadata.sh` script to generate all relevant metadata
-    - Examples:
-        - With ticket: `2025-01-08_13-55-22_ENG-2166_create-context-compaction.md`
-        - Without ticket: `2025-01-08_13-55-22_create-context-compaction.md`
+
+**File Naming Convention:**
+Create your file under `knowledge/handoffs/SOA-XXXX/YYYY-MM-DD_HH-MM-SS_SOA-ZZZZ_description.md`, where:
+- YYYY-MM-DD is today's date
+- HH-MM-SS is the hours, minutes and seconds based on the current time, in 24-hour format (i.e. use `13:00` for `1:00 pm`)
+- SOA-XXXX is the ticket number (replace with `general` if no ticket)
+- SOA-ZZZZ is the ticket number (omit if no ticket)
+- description is a brief kebab-case description
+
+Examples:
+- With ticket: `knowledge/handoffs/SOA-2166/2025-01-08_13-55-22_SOA-2166_create-context-compaction.md`
+- Without ticket: `knowledge/handoffs/general/2025-01-08_13-55-22_create-context-compaction.md`
+
+**Collect Metadata:**
+Gather the following metadata for the YAML frontmatter by running these commands:
+```bash
+# Current date/time with timezone (for date field)
+date '+%Y-%m-%d %H:%M:%S %Z'
+
+# Current git commit hash
+git rev-parse HEAD
+
+# Current branch name
+git branch --show-current
+
+# Repository name
+basename "$(git rev-parse --show-toplevel)"
+
+# Filename timestamp (for the filename)
+date '+%Y-%m-%d_%H-%M-%S'
+```
+
+**Knowledge System Status (Optional):**
+If you want to reference the current knowledge system state, you can list recent handoffs and plans:
+```bash
+# List recent handoffs
+ls -lt knowledge/handoffs/*/*.md | head -5
+
+# List recent plans
+ls -lt knowledge/plans/*.md | head -5
+```
 
 ### 2. Handoff writing.
 using the above conventions, write your document. use the defined filepath, and the following YAML frontmatter pattern. Use the metadata gathered in step 1, Structure the document with YAML frontmatter followed by content:
@@ -24,7 +63,7 @@ Use the following template structure:
 ```markdown
 ---
 date: [Current date and time with timezone in ISO format]
-researcher: [Researcher name from thoughts status]
+author: [Author name from git config or environment]
 git_commit: [Current commit hash]
 branch: [Current branch name]
 repository: [Repository name]
@@ -32,11 +71,11 @@ topic: "[Feature/Task Name] Implementation Strategy"
 tags: [implementation, strategy, relevant-component-names]
 status: complete
 last_updated: [Current date in YYYY-MM-DD format]
-last_updated_by: [Researcher name]
-type: implementation_strategy
+last_updated_by: [Author name]
+type: handoff
 ---
 
-# Handoff: ENG-XXXX {very concise description}
+# Handoff: SOA-XXXX {very concise description}
 
 ## Task(s)
 {description of the task(s) that you were working on, along with the status of each (completed, work in progress, planned/discussed). If you are working on an implementation plan, make sure to call out which phase you are on. Make sure to reference the plan document and/or research document(s) you are working from that were provided to you at the beginning of the session, if applicable.}
@@ -62,7 +101,7 @@ type: implementation_strategy
 ---
 
 ### 3. Approve and Sync
-Ask the user to review and approve the document. if they request any changes, you should make them and ask for approval again. Once the user approves the documents, you should run `humanlayer thoughts sync` to save the document.
+Ask the user to review and approve the document. if they request any changes, you should make them and ask for approval again. Once the user approves the documents, you should save the handoff document.
 
 Once this is completed, you should respond to the user with the template between <template_response></template_response> XML tags. do NOT include the tags in your response.
 
@@ -77,10 +116,10 @@ Handoff created and synced! You can resume from this handoff in a new session wi
 for example (between <example_response></example_response> XML tags - do NOT include these tags in your actual response to the user)
 
 <example_response>
-Handoff created and synced! You can resume from this handoff in a new session with the following command:
+Handoff created! You can resume from this handoff in a new session with the following command:
 
 ```bash
-/resume_handoff thoughts/shared/handoffs/ENG-2166/2025-01-08_13-44-55_ENG-2166_create-context-compaction.md
+/resume_handoff knowledge/handoffs/SOA-2166/2025-01-08_13-44-55_SOA-2166_create-context-compaction.md
 ```
 </example_response>
 

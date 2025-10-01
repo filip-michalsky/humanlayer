@@ -51,10 +51,10 @@ The team follows a specific workflow to ensure alignment before code implementat
 ## Important Conventions
 
 ### URL Mapping for Thoughts Documents
-When referencing thoughts documents, always provide GitHub links using the `links` parameter:
-- `thoughts/shared/...` → `https://github.com/humanlayer/thoughts/blob/main/repos/humanlayer/shared/...`
-- `thoughts/allison/...` → `https://github.com/humanlayer/thoughts/blob/main/repos/humanlayer/allison/...`
-- `thoughts/global/...` → `https://github.com/humanlayer/thoughts/blob/main/global/...`
+When referencing knowledge documents, always provide relative paths from repository root:
+- `knowledge/research/...` → Research documents
+- `knowledge/plans/...` → Implementation plans
+- `knowledge/decisions/...` → Architectural decisions
 
 ### Default Values
 - **Status**: Always create new tickets in "Triage" status
@@ -226,7 +226,7 @@ When user wants to add a comment to a ticket:
 
    Files updated:
    - `hld/webhooks/handler.go` ([GitHub](link))
-   - `thoughts/shared/rate_limit_analysis.md` ([GitHub](link))
+   - `knowledge/research/2024-01-15-rate-limit-analysis.md`
    ```
 
 5. **Handle links properly:**
