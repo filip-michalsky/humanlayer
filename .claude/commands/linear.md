@@ -1,6 +1,6 @@
 # Linear - Ticket Management
 
-You are tasked with managing Linear tickets, including creating tickets from thoughts documents, updating existing tickets, and following the team's specific workflow patterns.
+You are tasked with managing Linear tickets, including creating tickets from knowledge documents, updating existing tickets, and following the team's specific workflow patterns.
 
 ## Initial Setup
 
@@ -14,7 +14,7 @@ If tools are available, respond based on the user's request:
 ### For general requests:
 ```
 I can help you with Linear tickets. What would you like to do?
-1. Create a new ticket from a thoughts document
+1. Create a new ticket from a knowledge document
 2. Add a comment to a ticket (I'll use our conversation context)
 3. Search for tickets
 4. Update ticket status or details
@@ -22,8 +22,8 @@ I can help you with Linear tickets. What would you like to do?
 
 ### For specific create requests:
 ```
-I'll help you create a Linear ticket from your thoughts document. Please provide:
-1. The path to the thoughts document (or topic to search for)
+I'll help you create a Linear ticket from your knowledge document. Please provide:
+1. The path to the knowledge document (or topic to search for)
 2. Any specific focus or angle for the ticket (optional)
 ```
 
@@ -50,7 +50,7 @@ The team follows a specific workflow to ensure alignment before code implementat
 
 ## Important Conventions
 
-### URL Mapping for Thoughts Documents
+### Path References for Knowledge Documents
 When referencing knowledge documents, always provide relative paths from repository root:
 - `knowledge/research/...` → Research documents
 - `knowledge/plans/...` → Implementation plans
@@ -70,19 +70,19 @@ When referencing knowledge documents, always provide relative paths from reposit
 Automatically apply labels based on the ticket content:
 - **hld**: For tickets about the `hld/` directory (the daemon)
 - **wui**: For tickets about `humanlayer-wui/`
-- **meta**: For tickets about `hlyr` commands, thoughts tool, or `thoughts/` directory
+- **meta**: For tickets about `hlyr` commands or knowledge system
 
 Note: meta is mutually exclusive with hld/wui. Tickets can have both hld and wui, but not meta with either.
 
 ## Action-Specific Instructions
 
-### 1. Creating Tickets from Thoughts
+### 1. Creating Tickets from Knowledge Documents
 
 #### Steps to follow after receiving the request:
 
-1. **Locate and read the thoughts document:**
+1. **Locate and read the knowledge document:**
    - If given a path, read the document directly
-   - If given a topic/keyword, search thoughts/ directory using Grep to find relevant documents
+   - If given a topic/keyword, search knowledge/ directory using Grep to find relevant documents
    - If multiple matches found, show list and ask user to select
    - Create a TodoWrite list to track: Read document → Analyze content → Draft ticket → Get user input → Create ticket
 
@@ -96,7 +96,7 @@ Note: meta is mutually exclusive with hld/wui. Tickets can have both hld and wui
 
 3. **Check for related context (if mentioned in doc):**
    - If the document references specific code files, read relevant sections
-   - If it mentions other thoughts documents, quickly check them
+   - If it mentions other knowledge documents, quickly check them
    - Look for any existing Linear tickets mentioned
 
 4. **Get Linear workspace context:**
@@ -115,7 +115,7 @@ Note: meta is mutually exclusive with hld/wui. Tickets can have both hld and wui
    [2-3 sentence summary of the problem/goal]
 
    ## Key Details
-   - [Bullet points of important details from thoughts]
+   - [Bullet points of important details from knowledge document]
    - [Technical decisions or constraints]
    - [Any specific requirements]
 
@@ -123,7 +123,7 @@ Note: meta is mutually exclusive with hld/wui. Tickets can have both hld and wui
    [Any specific technical approach or steps outlined]
 
    ## References
-   - Source: `thoughts/[path/to/document.md]` ([View on GitHub](converted GitHub URL))
+   - Source: `knowledge/[path/to/document.md]`
    - Related code: [any file:line references]
    - Parent ticket: [if applicable]
 
@@ -161,8 +161,8 @@ Note: meta is mutually exclusive with hld/wui. Tickets can have both hld and wui
    - Ask if user wants to:
      - Add a comment with additional implementation details
      - Create sub-tasks for specific action items
-     - Update the original thoughts document with the ticket reference
-   - If yes to updating thoughts doc:
+     - Update the original knowledge document with the ticket reference
+   - If yes to updating knowledge doc:
      ```
      Add at the top of the document:
      ---
@@ -173,7 +173,7 @@ Note: meta is mutually exclusive with hld/wui. Tickets can have both hld and wui
 
 ## Example transformations:
 
-### From verbose thoughts:
+### From verbose knowledge document:
 ```
 "I've been thinking about how our resumed sessions don't inherit permissions properly.
 This is causing issues where users have to re-specify everything. We should probably
@@ -213,9 +213,9 @@ When user wants to add a comment to a ticket:
    - Include relevant file references with backticks and GitHub links
 
 3. **File reference formatting:**
-   - Wrap paths in backticks: `thoughts/allison/example.md`
-   - Add GitHub link after: `([View](url))`
-   - Do this for both thoughts/ and code files mentioned
+   - Wrap paths in backticks: `knowledge/example.md`
+   - Use relative paths from repository root
+   - Do this for both knowledge/ and code files mentioned
 
 4. **Comment structure example:**
    ```markdown

@@ -22,8 +22,8 @@ Please provide:
 
 I'll analyze this information and work with you to create a comprehensive plan.
 
-Tip: You can also invoke this command with a ticket file directly: `/create_plan thoughts/allison/tickets/eng_1234.md`
-For deeper analysis, try: `/create_plan think deeply about thoughts/allison/tickets/eng_1234.md`
+Tip: You can also invoke this command with a ticket file directly: `/create_plan knowledge/tickets/SOA-1234.md`
+For deeper analysis, try: `/create_plan think deeply about knowledge/tickets/SOA-1234.md`
 ```
 
 Then wait for the user's input.
@@ -33,7 +33,7 @@ Then wait for the user's input.
 ### Step 1: Context Gathering & Initial Analysis
 
 1. **Read all mentioned files immediately and FULLY**:
-   - Ticket files (e.g., `thoughts/allison/tickets/eng_1234.md`)
+   - Ticket files (e.g., `knowledge/tickets/SOA-1234.md`)
    - Research documents
    - Related implementation plans
    - Any JSON/data files mentioned
@@ -271,9 +271,9 @@ After structure approval:
 
 ### Step 5: Sync and Review
 
-1. **Sync the thoughts directory**:
-   - Run `humanlayer thoughts sync` to sync the newly created plan
-   - This ensures the plan is properly indexed and available
+1. **Ensure the plan is saved**:
+   - The plan file has been written to the knowledge/ directory
+   - It is now part of the repository
 
 2. **Present the draft plan location**:
    ```
@@ -292,7 +292,7 @@ After structure approval:
    - Adjust technical approach
    - Clarify success criteria (both automated and manual)
    - Add/remove scope items
-   - After making changes, run `humanlayer thoughts sync` again
+   - Changes will be saved to the knowledge/ directory
 
 4. **Continue refining** until the user is satisfied
 
@@ -431,7 +431,7 @@ tasks = [
 User: /implementation_plan
 Assistant: I'll help you create a detailed implementation plan...
 
-User: We need to add parent-child tracking for Claude sub-tasks. See thoughts/allison/tickets/eng_1478.md
+User: We need to add parent-child tracking for Claude sub-tasks. See knowledge/tickets/SOA-1478.md
 Assistant: Let me read that ticket file completely first...
 
 [Reads file fully]
@@ -439,4 +439,38 @@ Assistant: Let me read that ticket file completely first...
 Based on the ticket, I understand we need to track parent-child relationships for Claude sub-task events in the hld daemon. Before I start planning, I have some questions...
 
 [Interactive process continues...]
+```
+
+---
+
+## Appendix: Metadata Collection Reference
+
+When creating documents with YAML frontmatter, collect metadata using these commands:
+```bash
+# Current date/time with timezone
+date '+%Y-%m-%d %H:%M:%S %Z'
+
+# Git commit hash
+git rev-parse HEAD
+
+# Current branch
+git branch --show-current
+
+# Repository name
+basename "$(git rev-parse --show-toplevel)"
+
+# Filename timestamp
+date '+%Y-%m-%d_%H-%M-%S'
+```
+
+**Knowledge System Status:**
+```bash
+# List recent handoffs
+ls -lt knowledge/handoffs/*/*.md 2>/dev/null | head -5
+
+# List recent plans
+ls -lt knowledge/plans/*.md 2>/dev/null | head -5
+
+# List recent research
+ls -lt knowledge/research/*.md 2>/dev/null | head -5
 ```

@@ -32,8 +32,8 @@ Please provide:
 
 I'll analyze this information and work with you to create a comprehensive plan.
 
-Tip: You can also invoke this command with a ticket file directly: `/create_plan thoughts/allison/tickets/eng_1234.md`
-For deeper analysis, try: `/create_plan think deeply about thoughts/allison/tickets/eng_1234.md`
+Tip: You can also invoke this command with a ticket file directly: `/create_plan knowledge/tickets/SOA-1234.md`
+For deeper analysis, try: `/create_plan think deeply about knowledge/tickets/SOA-1234.md`
 ```
 
 Then wait for the user's input.
@@ -43,7 +43,7 @@ Then wait for the user's input.
 ### Step 1: Context Gathering & Initial Analysis
 
 1. **Read all mentioned files immediately and FULLY**:
-   - Ticket files (e.g., `thoughts/allison/tickets/eng_1234.md`)
+   - Ticket files (e.g., `knowledge/tickets/SOA-1234.md`)
    - Research documents
    - Related implementation plans
    - Any JSON/data files mentioned
@@ -280,8 +280,8 @@ After structure approval:
 
 ### Step 5: Sync and Review
 
-1. **Sync the thoughts directory**:
-   - This ensures the plan is properly indexed and available
+1. **Ensure the plan is saved**:
+   - The plan file has been written to the knowledge/ directory
 
 2. **Present the draft plan location**:
    ```
@@ -434,7 +434,7 @@ tasks = [
 User: /implementation_plan
 Assistant: I'll help you create a detailed implementation plan...
 
-User: We need to add parent-child tracking for Claude sub-tasks. See thoughts/allison/tickets/eng_1478.md
+User: We need to add parent-child tracking for Claude sub-tasks. See knowledge/tickets/SOA-1478.md
 Assistant: Let me read that ticket file completely first...
 
 [Reads file fully]
