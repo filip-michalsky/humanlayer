@@ -382,3 +382,37 @@ Remember: The goal is to help a future reader (including yourself) quickly under
 - allison: b157f9e4-8faf-4e7e-a598-dae6dec8a584
 - dex: 16765c85-2286-4c0f-ab49-0d4d79222ef5
 - sundeep: 0062104d-9351-44f5-b64c-d0b59acb516b
+
+---
+
+## Appendix: Metadata Collection Reference
+
+When creating documents with YAML frontmatter, collect metadata using these commands:
+```bash
+# Current date/time with timezone
+date '+%Y-%m-%d %H:%M:%S %Z'
+
+# Git commit hash
+git rev-parse HEAD
+
+# Current branch
+git branch --show-current
+
+# Repository name
+basename "$(git rev-parse --show-toplevel)"
+
+# Filename timestamp
+date '+%Y-%m-%d_%H-%M-%S'
+```
+
+**Knowledge System Status:**
+```bash
+# List recent handoffs
+ls -lt knowledge/handoffs/*/*.md 2>/dev/null | head -5
+
+# List recent plans
+ls -lt knowledge/plans/*.md 2>/dev/null | head -5
+
+# List recent research
+ls -lt knowledge/research/*.md 2>/dev/null | head -5
+```

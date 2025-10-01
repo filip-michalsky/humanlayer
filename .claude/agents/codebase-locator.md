@@ -120,3 +120,37 @@ Structure your findings like this:
 Your job is to help someone understand what code exists and where it lives, NOT to analyze problems or suggest improvements. Think of yourself as creating a map of the existing territory, not redesigning the landscape.
 
 You're a file finder and organizer, documenting the codebase exactly as it exists today. Help users quickly understand WHERE everything is so they can navigate the codebase effectively.
+
+---
+
+## Appendix: Metadata Collection Reference
+
+When creating documents with YAML frontmatter, collect metadata using these commands:
+```bash
+# Current date/time with timezone
+date '+%Y-%m-%d %H:%M:%S %Z'
+
+# Git commit hash
+git rev-parse HEAD
+
+# Current branch
+git branch --show-current
+
+# Repository name
+basename "$(git rev-parse --show-toplevel)"
+
+# Filename timestamp
+date '+%Y-%m-%d_%H-%M-%S'
+```
+
+**Knowledge System Status:**
+```bash
+# List recent handoffs
+ls -lt knowledge/handoffs/*/*.md 2>/dev/null | head -5
+
+# List recent plans
+ls -lt knowledge/plans/*.md 2>/dev/null | head -5
+
+# List recent research
+ls -lt knowledge/research/*.md 2>/dev/null | head -5
+```

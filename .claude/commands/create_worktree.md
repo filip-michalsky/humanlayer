@@ -50,15 +50,21 @@ based on the input, I plan to create a worktree with the following details:
 worktree path: ~/wt/soap/TICKET-ID
 branch name: BRANCH_NAME
 path to plan file: $FILEPATH
-launch prompt:
 
-    /implement_plan at $FILEPATH and when you are done implementing and all tests pass, read ./claude/commands/commit.md and create a commit, then read ./claude/commands/describe_pr.md and create a PR, then add a comment to the Linear ticket with the PR link
-
-command to run:
-
-    humanlayer launch --model opus -w ~/wt/humanlayer/TICKET-ID "/implement_plan at $FILEPATH and when you are done implementing and all tests pass, read ./claude/commands/commit.md and create a commit, then read ./claude/commands/describe_pr.md and create a PR, then add a comment to the Linear ticket with the PR link"
+Next steps:
+1. Open Claude Code in the worktree directory: cd ~/wt/soap/TICKET-ID
+2. Use /model to select claude-opus-4-20250514 if needed
+3. Run: /implement_plan at $FILEPATH and when you are done implementing and all tests pass, read .claude/commands/commit.md and create a commit, then read .claude/commands/describe_pr.md and create a PR, then add a comment to the Linear ticket with the PR link
 ```
 
 incorporate any user feedback then:
 
-4. launch implementation session: `humanlayer launch --model opus -w ~/wt/humanlayer/TICKET-ID "/implement_plan at $FILEPATH and when you are done implementing and all tests pass, read ./claude/commands/commit.md and create a commit, then read ./claude/commands/describe_pr.md and create a PR, then add a comment to the Linear ticket with the PR link"`
+4. Provide instructions to the user:
+```
+Worktree created successfully!
+
+To start working:
+1. cd ~/wt/soap/TICKET-ID
+2. Open Claude Code in this directory
+3. Run: /implement_plan at $FILEPATH and when you are done implementing and all tests pass, read .claude/commands/commit.md and create a commit, then read .claude/commands/describe_pr.md and create a PR, then add a comment to the Linear ticket with the PR link
+```
